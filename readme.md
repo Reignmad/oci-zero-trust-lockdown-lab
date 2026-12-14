@@ -40,14 +40,7 @@ In traditional cloud setups, administrators expose management ports (like SSH po
 
 ### Traffic Flow
 
-```text
-[ Public Internet ]
-        |
-        +--> TCP Port 22 --> ❌ BLOCKED (Default-Deny Security List)
-        |
-[ Laptop (oabusa-pc) ] ===(Encrypted WireGuard Mesh)===> [ zero-trust-lab (100.x.y.z) ]
-                                                              +--> SSH Port 22 (Allowed inside tailnet)
-```
+![Zero Trust SSH Access Flow](./zero_trust_lab_ssh_access.svg)
 
 > **Why `E2.1.Micro` instead of ARM (`A1.Flex`)?**  
 > The Johannesburg region contains only a single Availability Domain (`AD-1`), and Always Free `A1.Flex` ARM capacity was exhausted. Because this drill tests networking boundaries rather than CPU performance, the Always Free AMD Micro shape fulfills the requirement without cost.
